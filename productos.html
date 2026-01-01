@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Catálogo completo de productos agrícolas - Fertilizantes, herramientas, semillas y pesticidas">
+    <title>Productos - Agroferretería</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .productos-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .productos-header h1 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .productos-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .filtros-sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .filtros-sidebar h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-primary);
+        }
+
+        .filter-btn {
+            width: 100%;
+            margin-bottom: var(--spacing-sm);
+            text-align: left;
+            justify-content: flex-start;
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .search-box {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        @media (max-width: 1024px) {
+            .productos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filtros-sidebar {
+                position: static;
+            }
+
+            .filter-btn {
+                display: inline-block;
+                width: auto;
+                margin-right: var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/agro_logo_1767212390016.png" alt="Logo Agroferretería">
+                <span>AgroFerretería</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html" class="active">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html" id="loginBtn">Ingresar</a></li>
+                <li id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="cerrarSesion()">Salir</button>
+                </li>
+                <li>
+                    <a href="compras.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="productos-header">
+        <div class="container">
+            <h1>Nuestros Productos</h1>
+            <p>Encuentra todo lo que necesitas para tu campo</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <div class="productos-container">
+            <!-- SIDEBAR DE FILTROS -->
+            <aside class="filtros-sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Buscar productos...">
+                </div>
+
+                <h3>Categorías</h3>
+                <div id="filtrosCategoria"></div>
+            </aside>
+
+            <!-- GRID DE PRODUCTOS -->
+            <main>
+                <div id="productosGrid" class="productos-grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroFerretería</h3>
+                    <p>Tu aliado en el campo. Ofrecemos productos de calidad para la agricultura y ganadería.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="WhatsApp" onclick="contactarPorWhatsApp()">💬</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="productos.html?categoria=fertilizantes">Fertilizantes</a></li>
+                        <li><a href="productos.html?categoria=herramientas">Herramientas</a></li>
+                        <li><a href="productos.html?categoria=semillas">Semillas</a></li>
+                        <li><a href="productos.html?categoria=pesticidas">Pesticidas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Av. Principal 123, Lima, Perú</p>
+                    <p>📞 +51 999 999 999</p>
+                    <p>📧 info@agroferreteria.com</p>
+                    <p>🕒 Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroFerretería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <div class="whatsapp-float" onclick="contactarPorWhatsApp()" title="Contáctanos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M16 0C7.164 0 0 7.164 0 16c0 2.828.736 5.484 2.016 7.78L0 32l8.5-2.016C10.796 31.264 13.452 32 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.452c-2.544 0-4.94-.696-7.012-1.916l-.5-.296-5.184 1.236 1.236-5.184-.296-.5C3.244 20.94 2.548 18.544 2.548 16c0-7.42 6.032-13.452 13.452-13.452S29.452 8.58 29.452 16 23.42 29.452 16 29.452zm7.364-9.852c-.404-.2-2.388-1.176-2.756-1.312-.368-.132-.636-.2-.904.2-.268.404-1.04 1.312-1.276 1.58-.236.268-.472.3-.876.1-.404-.2-1.704-.628-3.244-2.004-1.2-1.068-2.008-2.388-2.244-2.792-.236-.404-.024-.624.176-.824.18-.18.404-.472.604-.708.2-.236.268-.404.404-.672.132-.268.068-.5-.032-.7-.1-.2-.904-2.176-1.24-2.98-.328-.78-.66-.676-.904-.688-.236-.012-.5-.016-.768-.016s-.7.1-1.068.5c-.368.404-1.404 1.372-1.404 3.348s1.436 3.884 1.636 4.152c.2.268 2.828 4.316 6.852 6.052.956.412 1.704.66 2.288.844.96.304 1.836.26 2.528.156.772-.116 2.388-.976 2.724-1.92.336-.944.336-1.752.236-1.92-.1-.168-.368-.268-.772-.468z" />
+        </svg>
+    </div>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button class="back-to-top">↑</button>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/whatsapp.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Inicializar filtros
+            initFiltrosCategoria();
+            initBusqueda();
+
+            // Verificar si hay categoría en URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoria = urlParams.get('categoria') || 'todos';
+
+            // Filtrar y renderizar productos
+            filtrarProductos(categoria);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Agroferretería - Tu mejor opción en productos agrícolas y ferretería. Fertilizantes, herramientas, semillas y más.">
+    <meta name="keywords"
+        content="agroferretería, fertilizantes, herramientas agrícolas, semillas, productos agrícolas">
+    <title>Agroferretería - Inicio</title>
+
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/agro_logo_1767212390016.png" alt="Logo Agroferretería">
+                <span>AgroFerretería</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html" id="loginBtn">Ingresar</a></li>
+                <li id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="cerrarSesion()">Salir</button>
+                </li>
+                <li>
+                    <a href="compras.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero"
+        style="background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.7)), url('assets/images/hero_background_1767212439915.png') center/cover; min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; margin-top: 70px;">
+        <div class="container">
+            <h1 class="fade-in"
+                style="color: white; font-size: var(--font-size-5xl); margin-bottom: var(--spacing-lg);">
+                Tu Aliado en el Campo
+            </h1>
+            <p class="fade-in"
+                style="font-size: var(--font-size-xl); margin-bottom: var(--spacing-2xl); color: var(--color-gray-100);">
+                Calidad, experiencia y confianza en productos agrícolas y ferretería
+            </p>
+            <div class="fade-in"
+                style="display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
+                <a href="productos.html" class="btn btn-secondary btn-lg">Ver Productos</a>
+                <a href="contacto.html" class="btn btn-outline btn-lg"
+                    style="background-color: rgba(255,255,255,0.1); color: white; border-color: white;">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS DESTACADAS -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Categorías</h2>
+                <p>Encuentra todo lo que necesitas para tu campo</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <img src="assets/images/category_fertilizers_1767212472116.png" alt="Fertilizantes"
+                            class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">🌱 Fertilizantes</h3>
+                            <p class="card-text">Nutrición completa para tus cultivos. NPK, urea, superfosfato y más.
+                            </p>
+                            <a href="productos.html?categoria=fertilizantes" class="btn btn-primary">Ver Productos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <img src="assets/images/category_tools_1767212497416.png" alt="Herramientas" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">🔨 Herramientas</h3>
+                            <p class="card-text">Herramientas de calidad para el trabajo en el campo.</p>
+                            <a href="productos.html?categoria=herramientas" class="btn btn-primary">Ver Productos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <img src="assets/images/category_seeds_1767212522468.png" alt="Semillas" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">🌾 Semillas</h3>
+                            <p class="card-text">Semillas certificadas de alta germinación y rendimiento.</p>
+                            <a href="productos.html?categoria=semillas" class="btn btn-primary">Ver Productos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <img src="assets/images/category_fertilizers_1767212472116.png" alt="Pesticidas"
+                            class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">🛡️ Pesticidas</h3>
+                            <p class="card-text">Protección efectiva contra plagas y enfermedades.</p>
+                            <a href="productos.html?categoria=pesticidas" class="btn btn-primary">Ver Productos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Productos Destacados</h2>
+                <p>Los más vendidos de nuestra tienda</p>
+            </div>
+
+            <div id="productosDestacados" class="row"></div>
+
+            <div class="text-center mt-4">
+                <a href="productos.html" class="btn btn-primary btn-lg">Ver Todos los Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por Qué Elegirnos?</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-sm-12 mb-3 text-center">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">✅</div>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Productos de las mejores marcas del mercado</p>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3 text-center">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🚚</div>
+                    <h3>Envío a Domicilio</h3>
+                    <p>Llevamos tus productos hasta tu puerta</p>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3 text-center">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">💰</div>
+                    <h3>Mejores Precios</h3>
+                    <p>Precios competitivos y ofertas especiales</p>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3 text-center">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">👨‍🌾</div>
+                    <h3>Asesoría Experta</h3>
+                    <p>Te ayudamos a elegir lo mejor para tu cultivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo Que Dicen Nuestros Clientes</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="color: var(--color-secondary); margin-bottom: var(--spacing-sm);">⭐⭐⭐⭐⭐</div>
+                            <p class="card-text">"Excelente atención y productos de calidad. Mis cultivos han mejorado
+                                notablemente desde que compro aquí."</p>
+                            <p class="font-bold">- Juan Pérez, Agricultor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="color: var(--color-secondary); margin-bottom: var(--spacing-sm);">⭐⭐⭐⭐⭐</div>
+                            <p class="card-text">"Muy buenos precios y el envío es rápido. Recomendado 100%."</p>
+                            <p class="font-bold">- María González, Productora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="color: var(--color-secondary); margin-bottom: var(--spacing-sm);">⭐⭐⭐⭐⭐</div>
+                            <p class="card-text">"Gran variedad de productos y siempre tienen stock. La atención por
+                                WhatsApp es muy buena."</p>
+                            <p class="font-bold">- Carlos Rodríguez, Ganadero</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="color: var(--color-secondary); margin-bottom: var(--spacing-sm);">⭐⭐⭐⭐⭐</div>
+                            <p class="card-text">"Llevo años comprando aquí y nunca me han fallado. Productos de
+                                primera."</p>
+                            <p class="font-bold">- Ana Torres, Agricultora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroFerretería</h3>
+                    <p>Tu aliado en el campo. Ofrecemos productos de calidad para la agricultura y ganadería.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="WhatsApp" onclick="contactarPorWhatsApp()">💬</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="productos.html?categoria=fertilizantes">Fertilizantes</a></li>
+                        <li><a href="productos.html?categoria=herramientas">Herramientas</a></li>
+                        <li><a href="productos.html?categoria=semillas">Semillas</a></li>
+                        <li><a href="productos.html?categoria=pesticidas">Pesticidas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Av. Principal 123, Lima, Perú</p>
+                    <p>📞 +51 999 999 999</p>
+                    <p>📧 info@agroferreteria.com</p>
+                    <p>🕒 Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroFerretería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <div class="whatsapp-float" onclick="contactarPorWhatsApp()" title="Contáctanos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M16 0C7.164 0 0 7.164 0 16c0 2.828.736 5.484 2.016 7.78L0 32l8.5-2.016C10.796 31.264 13.452 32 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.452c-2.544 0-4.94-.696-7.012-1.916l-.5-.296-5.184 1.236 1.236-5.184-.296-.5C3.244 20.94 2.548 18.544 2.548 16c0-7.42 6.032-13.452 13.452-13.452S29.452 8.58 29.452 16 23.42 29.452 16 29.452zm7.364-9.852c-.404-.2-2.388-1.176-2.756-1.312-.368-.132-.636-.2-.904.2-.268.404-1.04 1.312-1.276 1.58-.236.268-.472.3-.876.1-.404-.2-1.704-.628-3.244-2.004-1.2-1.068-2.008-2.388-2.244-2.792-.236-.404-.024-.624.176-.824.18-.18.404-.472.604-.708.2-.236.268-.404.404-.672.132-.268.068-.5-.032-.7-.1-.2-.904-2.176-1.24-2.98-.328-.78-.66-.676-.904-.688-.236-.012-.5-.016-.768-.016s-.7.1-1.068.5c-.368.404-1.404 1.372-1.404 3.348s1.436 3.884 1.636 4.152c.2.268 2.828 4.316 6.852 6.052.956.412 1.704.66 2.288.844.96.304 1.836.26 2.528.156.772-.116 2.388-.976 2.724-1.92.336-.944.336-1.752.236-1.92-.1-.168-.368-.268-.772-.468z" />
+        </svg>
+    </div>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button class="back-to-top">↑</button>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/whatsapp.js"></script>
+
+    <script>
+        // Renderizar productos destacados en la página de inicio
+        document.addEventListener('DOMContentLoaded', function () {
+            const productosDestacados = obtenerProductosDestacados();
+            renderizarProductos(productosDestacados, 'productosDestacados');
+        });
+    </script>
+</body>
+
+</html>

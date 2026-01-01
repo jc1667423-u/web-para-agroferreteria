@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión o regístrate en Agroferretería">
+    <title>Iniciar Sesión - Agroferretería</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .auth-container {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark));
+            padding: var(--spacing-2xl) var(--spacing-md);
+            margin-top: 70px;
+        }
+
+        .auth-box {
+            background: var(--color-white);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            max-width: 450px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .auth-header {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            color: white;
+            margin: 0;
+            font-size: var(--font-size-3xl);
+        }
+
+        .auth-body {
+            padding: var(--spacing-2xl);
+        }
+
+        .auth-section {
+            display: none;
+        }
+
+        .auth-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--color-gray-200);
+        }
+
+        .toggle-auth a {
+            color: var(--color-primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-auth a:hover {
+            text-decoration: underline;
+        }
+
+        .privacy-notice {
+            background: var(--color-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-lg);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/agro_logo_1767212390016.png" alt="Logo Agroferretería">
+                <span>AgroFerretería</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html" class="active">Ingresar</a></li>
+                <li>
+                    <a href="compras.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR DE AUTENTICACIÓN -->
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1 id="authTitle">Iniciar Sesión</h1>
+            </div>
+
+            <div class="auth-body">
+                <!-- SECCIÓN LOGIN -->
+                <div id="loginSection" class="auth-section active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="tu@email.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Tu contraseña"
+                                required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+
+                    <div class="toggle-auth">
+                        <p>¿No tienes cuenta? <a
+                                onclick="toggleAuthForm(); document.getElementById('authTitle').textContent='Crear Cuenta'">Regístrate
+                                aquí</a></p>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN REGISTRO -->
+                <div id="registerSection" class="auth-section">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label class="form-label">Nombre Completo *</label>
+                            <input type="text" id="registerNombre" class="form-control" placeholder="Tu nombre completo"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" id="registerEmail" class="form-control" placeholder="tu@email.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Teléfono *</label>
+                            <input type="tel" id="registerTelefono" class="form-control" placeholder="999 999 999"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Dirección (Opcional)</label>
+                            <input type="text" id="registerDireccion" class="form-control" placeholder="Tu dirección">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Contraseña *</label>
+                            <input type="password" id="registerPassword" class="form-control"
+                                placeholder="Mínimo 6 caracteres" required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirmar Contraseña *</label>
+                            <input type="password" id="registerConfirmPassword" class="form-control"
+                                placeholder="Repite tu contraseña" required>
+                        </div>
+
+                        <div class="privacy-notice">
+                            <p style="margin: 0; font-size: var(--font-size-sm);">
+                                🔒 <strong>Privacidad:</strong> Tus datos solo se usarán para procesar tus pedidos. No
+                                compartimos información con terceros.
+                            </p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; margin-top: var(--spacing-lg);">
+                            Crear Cuenta
+                        </button>
+                    </form>
+
+                    <div class="toggle-auth">
+                        <p>¿Ya tienes cuenta? <a
+                                onclick="toggleAuthForm(); document.getElementById('authTitle').textContent='Iniciar Sesión'">Inicia
+                                sesión aquí</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/whatsapp.js"></script>
+
+    <script>
+        // Redirigir si ya está logueado
+        document.addEventListener('DOMContentLoaded', function () {
+            if (estaLogueado()) {
+                const redirect = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+                window.location.href = redirect;
+            }
+        });
+    </script>
+</body>
+
+</html>

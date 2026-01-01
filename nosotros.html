@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce nuestra historia y valores - Agroferretería con años de experiencia">
+    <title>Sobre Nosotros - Agroferretería</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .nosotros-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .nosotros-header h1 {
+            color: white;
+        }
+
+        .stats-section {
+            background: var(--color-primary-dark);
+            color: white;
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: var(--spacing-lg);
+        }
+
+        .stat-number {
+            font-size: var(--font-size-5xl);
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-lg);
+            color: var(--color-gray-100);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .value-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--color-white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-base);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/agro_logo_1767212390016.png" alt="Logo Agroferretería">
+                <span>AgroFerretería</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html" id="loginBtn">Ingresar</a></li>
+                <li id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="cerrarSesion()">Salir</button>
+                </li>
+                <li>
+                    <a href="compras.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="nosotros-header">
+        <div class="container">
+            <h1>Sobre Nosotros</h1>
+            <p>Conoce nuestra historia y compromiso con el campo</p>
+        </div>
+    </div>
+
+    <!-- NUESTRA HISTORIA -->
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <img src="assets/images/about_us_store_1767212567290.png" alt="Nuestra tienda"
+                        style="width: 100%; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <h2>Nuestra Historia</h2>
+                    <p>
+                        Desde hace más de <strong>15 años</strong>, AgroFerretería ha sido el aliado de confianza para
+                        agricultores, ganaderos y productores de toda la región. Nacimos con la visión de proporcionar
+                        productos de calidad a precios justos, acompañados de un servicio personalizado y asesoría
+                        experta.
+                    </p>
+                    <p>
+                        Lo que comenzó como un pequeño local familiar, hoy se ha convertido en una de las
+                        agroferreterías más reconocidas de la zona, gracias a la confianza de nuestros clientes y
+                        nuestro compromiso inquebrantable con la excelencia.
+                    </p>
+                    <p>
+                        Trabajamos con las mejores marcas del mercado y mantenemos un amplio stock de productos para que
+                        siempre encuentres lo que necesitas cuando lo necesitas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="stat-box">
+                        <div class="stat-number counter" data-target="15">0</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="stat-box">
+                        <div class="stat-number counter" data-target="5000">0</div>
+                        <div class="stat-label">Clientes Satisfechos</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="stat-box">
+                        <div class="stat-number counter" data-target="500">0</div>
+                        <div class="stat-label">Productos Disponibles</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Compromiso con la Calidad</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="text-center" style="color: var(--color-primary);">🎯 Nuestra Misión</h3>
+                            <p>
+                                Proveer a nuestros clientes productos agrícolas y de ferretería de la más alta calidad,
+                                acompañados de asesoría técnica especializada y un servicio excepcional, contribuyendo
+                                al desarrollo y éxito de sus proyectos agrícolas y ganaderos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="text-center" style="color: var(--color-primary);">🔭 Nuestra Visión</h3>
+                            <p>
+                                Ser la agroferretería líder en la región, reconocida por nuestra excelencia en el
+                                servicio, la calidad de nuestros productos y nuestro compromiso con el desarrollo
+                                sostenible del sector agrícola.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Valores</h2>
+                <p>Los principios que guían nuestro trabajo diario</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Confianza</h3>
+                    <p>Construimos relaciones duraderas basadas en la honestidad y transparencia</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">⭐</div>
+                    <h3>Calidad</h3>
+                    <p>Solo ofrecemos productos de las mejores marcas y con garantía</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovación</h3>
+                    <p>Buscamos constantemente nuevas soluciones para nuestros clientes</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Sostenibilidad</h3>
+                    <p>Promovemos prácticas agrícolas responsables con el medio ambiente</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">👨‍🌾</div>
+                    <h3>Compromiso</h3>
+                    <p>Estamos dedicados al éxito de cada uno de nuestros clientes</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🎓</div>
+                    <h3>Conocimiento</h3>
+                    <p>Brindamos asesoría experta para cada necesidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LLAMADO A LA ACCIÓN -->
+    <section class="section bg-light">
+        <div class="container text-center">
+            <h2>¿Listo para trabajar con nosotros?</h2>
+            <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-2xl);">
+                Únete a miles de clientes satisfechos que confían en nosotros
+            </p>
+            <div style="display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
+                <a href="productos.html" class="btn btn-primary btn-lg">Ver Productos</a>
+                <a href="contacto.html" class="btn btn-secondary btn-lg">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroFerretería</h3>
+                    <p>Tu aliado en el campo. Ofrecemos productos de calidad para la agricultura y ganadería.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="WhatsApp" onclick="contactarPorWhatsApp()">💬</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="productos.html?categoria=fertilizantes">Fertilizantes</a></li>
+                        <li><a href="productos.html?categoria=herramientas">Herramientas</a></li>
+                        <li><a href="productos.html?categoria=semillas">Semillas</a></li>
+                        <li><a href="productos.html?categoria=pesticidas">Pesticidas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Av. Principal 123, Lima, Perú</p>
+                    <p>📞 +51 999 999 999</p>
+                    <p>📧 info@agroferreteria.com</p>
+                    <p>🕒 Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroFerretería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <div class="whatsapp-float" onclick="contactarPorWhatsApp()" title="Contáctanos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M16 0C7.164 0 0 7.164 0 16c0 2.828.736 5.484 2.016 7.78L0 32l8.5-2.016C10.796 31.264 13.452 32 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.452c-2.544 0-4.94-.696-7.012-1.916l-.5-.296-5.184 1.236 1.236-5.184-.296-.5C3.244 20.94 2.548 18.544 2.548 16c0-7.42 6.032-13.452 13.452-13.452S29.452 8.58 29.452 16 23.42 29.452 16 29.452zm7.364-9.852c-.404-.2-2.388-1.176-2.756-1.312-.368-.132-.636-.2-.904.2-.268.404-1.04 1.312-1.276 1.58-.236.268-.472.3-.876.1-.404-.2-1.704-.628-3.244-2.004-1.2-1.068-2.008-2.388-2.244-2.792-.236-.404-.024-.624.176-.824.18-.18.404-.472.604-.708.2-.236.268-.404.404-.672.132-.268.068-.5-.032-.7-.1-.2-.904-2.176-1.24-2.98-.328-.78-.66-.676-.904-.688-.236-.012-.5-.016-.768-.016s-.7.1-1.068.5c-.368.404-1.404 1.372-1.404 3.348s1.436 3.884 1.636 4.152c.2.268 2.828 4.316 6.852 6.052.956.412 1.704.66 2.288.844.96.304 1.836.26 2.528.156.772-.116 2.388-.976 2.724-1.92.336-.944.336-1.752.236-1.92-.1-.168-.368-.268-.772-.468z" />
+        </svg>
+    </div>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button class="back-to-top">↑</button>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/whatsapp.js"></script>
+</body>
+
+</html>

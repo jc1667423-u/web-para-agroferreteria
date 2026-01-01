@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos - Agroferretería. Dirección, teléfono, horarios y mapa">
+    <title>Contacto - Agroferretería</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .contacto-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .contacto-header h1 {
+            color: white;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .info-card {
+            background: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform var(--transition-base);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .info-card h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .map-container {
+            margin-top: var(--spacing-2xl);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/agro_logo_1767212390016.png" alt="Logo Agroferretería">
+                <span>AgroFerretería</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li><a href="login.html" id="loginBtn">Ingresar</a></li>
+                <li id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="cerrarSesion()">Salir</button>
+                </li>
+                <li>
+                    <a href="compras.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="contacto-header">
+        <div class="container">
+            <h1>Contáctanos</h1>
+            <p>Estamos aquí para ayudarte</p>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN DE CONTACTO -->
+    <section class="section">
+        <div class="container">
+            <div class="contacto-grid">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Dirección</h3>
+                    <p>Av. Principal 123<br>Lima, Perú</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Teléfono</h3>
+                    <p>+51 999 999 999</p>
+                    <button class="btn btn-primary btn-sm mt-2" onclick="window.location.href='tel:+51999999999'">
+                        Llamar Ahora
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>info@agroferreteria.com</p>
+                    <button class="btn btn-primary btn-sm mt-2"
+                        onclick="window.location.href='mailto:info@agroferreteria.com'">
+                        Enviar Email
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕒</div>
+                    <h3>Horarios</h3>
+                    <p>
+                        <strong>Lunes a Viernes:</strong><br>
+                        8:00 AM - 6:00 PM<br><br>
+                        <strong>Sábados:</strong><br>
+                        8:00 AM - 2:00 PM<br><br>
+                        <strong>Domingos:</strong><br>
+                        Cerrado
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP DESTACADO -->
+    <section class="section bg-light">
+        <div class="container text-center">
+            <h2>¿Prefieres WhatsApp?</h2>
+            <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-2xl);">
+                Contáctanos directamente y te responderemos de inmediato
+            </p>
+            <button class="btn btn-lg" onclick="contactarPorWhatsApp()"
+                style="background-color: #25D366; color: white; border-color: #25D366; font-size: var(--font-size-xl); padding: var(--spacing-lg) var(--spacing-2xl);">
+                💬 Chatear por WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Encuéntranos</h2>
+                <p>Visítanos en nuestra tienda física</p>
+            </div>
+
+            <div class="map-container">
+                <!-- Mapa de Google Maps - REEMPLAZAR CON COORDENADAS REALES -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.3175706996947!2d-77.04267908561679!3d-12.046373991456953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b5d35662c7%3A0x14206cb9cc452e4a!2sPlaza%20Mayor%20de%20Lima!5e0!3m2!1ses!2spe!4v1234567890123!5m2!1ses!2spe"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="https://maps.google.com/?q=Av.+Principal+123+Lima+Peru" target="_blank"
+                    class="btn btn-outline">
+                    📍 Abrir en Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Envíanos un Mensaje</h2>
+                <p>Completa el formulario y te responderemos pronto</p>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="contactForm" onsubmit="enviarConsulta(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input type="text" id="contactNombre" class="form-control" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" id="contactEmail" class="form-control" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Teléfono *</label>
+                        <input type="tel" id="contactTelefono" class="form-control" placeholder="999 999 999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Asunto *</label>
+                        <input type="text" id="contactAsunto" class="form-control"
+                            placeholder="¿En qué podemos ayudarte?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mensaje *</label>
+                        <textarea id="contactMensaje" class="form-control" placeholder="Escribe tu mensaje aquí..."
+                            rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroFerretería</h3>
+                    <p>Tu aliado en el campo. Ofrecemos productos de calidad para la agricultura y ganadería.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="WhatsApp" onclick="contactarPorWhatsApp()">💬</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="productos.html?categoria=fertilizantes">Fertilizantes</a></li>
+                        <li><a href="productos.html?categoria=herramientas">Herramientas</a></li>
+                        <li><a href="productos.html?categoria=semillas">Semillas</a></li>
+                        <li><a href="productos.html?categoria=pesticidas">Pesticidas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Av. Principal 123, Lima, Perú</p>
+                    <p>📞 +51 999 999 999</p>
+                    <p>📧 info@agroferreteria.com</p>
+                    <p>🕒 Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroFerretería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <div class="whatsapp-float" onclick="contactarPorWhatsApp()" title="Contáctanos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M16 0C7.164 0 0 7.164 0 16c0 2.828.736 5.484 2.016 7.78L0 32l8.5-2.016C10.796 31.264 13.452 32 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.452c-2.544 0-4.94-.696-7.012-1.916l-.5-.296-5.184 1.236 1.236-5.184-.296-.5C3.244 20.94 2.548 18.544 2.548 16c0-7.42 6.032-13.452 13.452-13.452S29.452 8.58 29.452 16 23.42 29.452 16 29.452zm7.364-9.852c-.404-.2-2.388-1.176-2.756-1.312-.368-.132-.636-.2-.904.2-.268.404-1.04 1.312-1.276 1.58-.236.268-.472.3-.876.1-.404-.2-1.704-.628-3.244-2.004-1.2-1.068-2.008-2.388-2.244-2.792-.236-.404-.024-.624.176-.824.18-.18.404-.472.604-.708.2-.236.268-.404.404-.672.132-.268.068-.5-.032-.7-.1-.2-.904-2.176-1.24-2.98-.328-.78-.66-.676-.904-.688-.236-.012-.5-.016-.768-.016s-.7.1-1.068.5c-.368.404-1.404 1.372-1.404 3.348s1.436 3.884 1.636 4.152c.2.268 2.828 4.316 6.852 6.052.956.412 1.704.66 2.288.844.96.304 1.836.26 2.528.156.772-.116 2.388-.976 2.724-1.92.336-.944.336-1.752.236-1.92-.1-.168-.368-.268-.772-.468z" />
+        </svg>
+    </div>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button class="back-to-top">↑</button>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/whatsapp.js"></script>
+
+    <script>
+        function enviarConsulta(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('contactNombre').value;
+            const email = document.getElementById('contactEmail').value;
+            const telefono = document.getElementById('contactTelefono').value;
+            const asunto = document.getElementById('contactAsunto').value;
+            const mensaje = document.getElementById('contactMensaje').value;
+
+            const mensajeWhatsApp = `*CONSULTA WEB*\n\n*Nombre:* ${nombre}\n*Email:* ${email}\n*Teléfono:* ${telefono}\n*Asunto:* ${asunto}\n\n*Mensaje:*\n${mensaje}`;
+
+            contactarPorWhatsApp(mensajeWhatsApp);
+
+            showNotification('Redirigiendo a WhatsApp...', 'success');
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+
+</html>
